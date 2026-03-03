@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Widget Preview</title>
+  <link rel="stylesheet" href="./build/feedback-style.css" />
+</head>
+<body>
+  <h1 style="padding: 2rem; color: #999;">UI Preview</h1>
+
+  <!-- Must load in this exact order -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- wp-scripts specifically looks for this global name -->
+  <script>
+    window.ReactJSXRuntime = React.jsxRuntime ?? {
+      jsx: React.createElement,
+      jsxs: React.createElement,
+      Fragment: React.Fragment,
+    }
+  </script>
+
+  <script src="./build/Main.js"></script>
+</body>
+</html>

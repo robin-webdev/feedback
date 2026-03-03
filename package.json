@@ -1,0 +1,38 @@
+{
+  "name": "feedback",
+  "version": "1.0.0",
+  "scripts": {
+    "tailwindbuild": "npx @tailwindcss/cli -i ./src/style.css -o ./build/feedback-style.css --minify",
+    "tailwindwatch": "npx @tailwindcss/cli -i ./src/style.css -o ./build/feedback-style.css --watch --minify",
+    "wpbuild": "wp-scripts build src/Main src/Admin",
+    "build": "npm-run-all --sequential wpbuild tailwindbuild",
+    "wpstart": "wp-scripts start src/Main src/Admin",
+    "sync": "browser-sync start --proxy \"wordpress-feedback-plugin.local\" --files \"**/*.css\" \"**/*.js\" \"**/*.php\"",
+    "start": "npm-run-all --parallel wpstart tailwindwatch",
+    "temp" : "npm-run-all --"
+  },
+  "keywords": [],
+  "author": "Robin Ranga",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@wordpress/scripts": "^30.10.0",
+    "browser-sync": "^3.0.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.0.6",
+    "axios": "^1.13.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.400.0",
+    "radix-ui": "^1.4.3",
+    "react-hook-form": "^7.71.2",
+    "shadcn": "^3.8.5",
+    "tailwind-merge": "^2.6.1",
+    "tailwindcss": "^4.0.6",
+    "tw-animate-css": "^1.4.0"
+  }
+}
